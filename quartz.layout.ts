@@ -7,9 +7,12 @@ export const sharedPageComponents: SharedLayout = {
   header: [],
   afterBody: [Component.MobileOnly(Component.RecentNotes())],
   footer: Component.Footer({
+    // Mirrors the azl.au footer
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
+      "azl.au": "https://azl.au",
+      "leo@azl.au": "mailto:leo@azl.au",
+      LinkedIn: "https://www.linkedin.com/in/leofilipealves/",
+      GitHub: "https://github.com/leo-dcfa",
     },
   }),
 }
@@ -41,11 +44,7 @@ export const defaultContentPageLayout: PageLayout = {
     Component.DesktopOnly(Component.RecentNotes()),
     Component.Explorer(),
   ],
-  right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
+  right: [Component.DesktopOnly(Component.TableOfContents()), Component.Backlinks()],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)

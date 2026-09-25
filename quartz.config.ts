@@ -22,15 +22,26 @@ const config: QuartzConfig = {
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
+      // Same families, axes and weights as azl.au (Fraunces needs opsz for its display cut)
       typography: {
-        header: "Fraunces",
-        body: "DM Sans",
-        code: "IBM Plex Mono",
+        header: {
+          name: "Fraunces",
+          weights: [400, 500],
+          includeItalic: true,
+          opticalSize: "9..144",
+        },
+        body: {
+          name: "DM Sans",
+          weights: [400, 500, 600],
+          includeItalic: true,
+          opticalSize: "9..40",
+        },
+        code: { name: "JetBrains Mono", weights: [400, 600] },
       },
       colors: {
         lightMode: {
           light: "#FAF8F5", // cream — page background
-          lightgray: "#E8F1FA", // blue-100 — borders, dividers, code chip bg
+          lightgray: "#E2E3E3", // azl.au --line (rgba(11,37,69,0.1) on cream) — borders, dividers
           gray: "#94A3B8", // muted slate
           darkgray: "#4A5568", // slate — body copy
           dark: "#1A202C", // midnight — headings
@@ -40,10 +51,10 @@ const config: QuartzConfig = {
           textHighlight: "#D4A85388", // gold marker
         },
         darkMode: {
-          light: "#0B2545", // blue-900 — page background
-          lightgray: "#16385F", // muted blue divider
-          gray: "#5BA3D9", // blue-300 — secondary text
-          darkgray: "#E8F1FA", // blue-100 — body copy
+          light: "#0B2545", // blue-900 — page background (azl.au dark sections)
+          lightgray: "#233B58", // rgba(255,255,255,0.1) on blue-900 — borders, dividers
+          gray: "#919DAB", // rgba(255,255,255,0.55) on blue-900 — muted text
+          darkgray: "#CFE0F2", // azl.au terminal-card text — body copy
           dark: "#FFFFFF", // headings
           secondary: "#5BA3D9", // blue-300 — links
           tertiary: "#D4A853", // gold — link hover
@@ -59,9 +70,10 @@ const config: QuartzConfig = {
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
       }),
+      // Code blocks are always dark blue-900 cards (the azl.au terminal card), so both modes use a dark theme
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
+          light: "github-dark",
           dark: "github-dark",
         },
         keepBackground: false,

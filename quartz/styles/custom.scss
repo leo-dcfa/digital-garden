@@ -1,16 +1,89 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// --- Azul Labs brand polish ---------------------------------------------------
-// Mirrors azl.au: Fraunces serif headings with italic em accents in the brand
-// blue, DM Sans body, cream/midnight surfaces, generous line-height.
+// --- Azul Labs design system ---------------------------------------------------
+// Mirrors azl.au (assets/css/main.css): Fraunces display headings with italic
+// blue <em>, DM Sans body, hairline --line borders, 14px cards, pill tags and
+// controls, two-square section labels, and blue-900 terminal cards for code.
+// Palette and fonts live in quartz.config.ts; these are the extra brand tokens.
+
+:root {
+  --blue-900: #0b2545;
+  --blue-700: #1e5aa8;
+  --blue-500: #3b82c4;
+  --blue-300: #5ba3d9;
+  --blue-100: #e8f1fa;
+  --line: rgba(11, 37, 69, 0.1);
+  --surface: #ffffff;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(11, 37, 69, 0.04), 0 12px 40px rgba(11, 37, 69, 0.08);
+  --chip-bg: var(--blue-100);
+  --label-mark: var(--blue-700);
+  --label-mark-2: var(--blue-300);
+  --glow: rgba(91, 163, 217, 0.18);
+  --glow-2: rgba(212, 168, 83, 0.1);
+  --card-dark: var(--blue-900);
+  --card-dark-border: transparent;
+  --card-dark-shadow: 0 12px 40px rgba(11, 37, 69, 0.18);
+}
+
+// On dark, follow azl.au's blue-900 sections (hosting, contact)
+:root[saved-theme="dark"] {
+  --line: rgba(255, 255, 255, 0.1);
+  --surface: rgba(255, 255, 255, 0.05);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  --chip-bg: rgba(91, 163, 217, 0.15);
+  --label-mark: var(--blue-300);
+  --label-mark-2: var(--blue-500);
+  --glow: rgba(59, 130, 196, 0.25);
+  --glow-2: rgba(212, 168, 83, 0.06);
+  --card-dark: rgba(255, 255, 255, 0.04);
+  --card-dark-border: rgba(255, 255, 255, 0.1);
+  --card-dark-shadow: none;
+}
+
+// --- Base ----------------------------------------------------------------------
 
 body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  // azl.au hero glow, pinned near the top in px so it fades out before any edge;
+  // desktop only, as the mobile sticky header is opaque
+  @media all and not ($mobile) {
+    background-image:
+      radial-gradient(600px 400px at 85% 100px, var(--glow), transparent 70%),
+      radial-gradient(500px 300px at 5% 650px, var(--glow-2), transparent 70%);
+    background-repeat: no-repeat;
+  }
 }
 
-// Headings: lighter weight, tighter tracking, italic <em> in brand blue
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(91, 163, 217, 0.3);
+  color: var(--dark);
+}
+
+a {
+  font-weight: 500;
+
+  &.internal {
+    background-color: var(--highlight);
+  }
+}
+
+hr {
+  background-color: var(--line);
+}
+
+// --- Headings --------------------------------------------------------------------
+
 h1,
 h2,
 h3,
@@ -26,37 +99,296 @@ h6 {
   }
 }
 
-article > h1:first-child,
+// Page and section titles use azl.au's light display weight
 .article-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 400;
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-// Section labels (eyebrow text style from azl.au)
-.section-label,
-.eyebrow {
-  font-size: 0.8rem;
+article {
+  h1,
+  h2 {
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+}
+
+// --- Section labels ----------------------------------------------------------------
+// azl.au .section-label: uppercase eyebrow with the two-square mark
+
+%section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--bodyFont);
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--secondary);
-  text-transform: uppercase;
+  line-height: 1.2;
   letter-spacing: 0.12em;
-}
-
-// Inline code chip — match azl.au tag pill colour
-code {
-  background: var(--lightgray);
+  text-transform: uppercase;
   color: var(--secondary);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-right: 12px;
+    border-radius: 2px;
+    background: var(--label-mark);
+    box-shadow: 12px 0 0 var(--label-mark-2);
+  }
 }
 
-// Blockquote — switch to subtle blue-tinted left rule
-blockquote {
-  border-left-color: var(--secondary);
-  background: var(--highlight);
-  padding: 0.5rem 1rem;
-  border-radius: 0 6px 6px 0;
+.section-label,
+.recent-notes > h3,
+button.desktop-explorer h2,
+button.toc-header h3,
+details.toc summary h3,
+.backlinks > h3 {
+  @extend %section-label;
 }
 
-// Internal wiki-links: softer brand-blue chip background
-a.internal {
-  background-color: var(--highlight);
+// --- Sidebar ---------------------------------------------------------------------
+
+.recent-notes > ul.recent-ul > li {
+  .section > .desc > h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+
+    & > a {
+      color: var(--dark);
+      font-weight: 500;
+
+      &:hover {
+        color: var(--secondary);
+      }
+    }
+  }
+
+  .section > .meta {
+    font-size: 0.85rem;
+  }
+}
+
+// Explorer reads like the azl.au nav: DM Sans 500, slate, blue on hover
+.folder-container {
+  & div > a,
+  & div > button span {
+    font-family: var(--bodyFont);
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  & div > a:hover {
+    color: var(--secondary);
+  }
+}
+
+.folder-icon {
+  color: var(--gray);
+}
+
+.explorer-content ul li > a {
+  font-size: 0.925rem;
+  font-weight: 400;
+  color: var(--darkgray);
+  opacity: 1;
+
+  &:hover {
+    color: var(--secondary);
+  }
+
+  &.active {
+    color: var(--secondary);
+    font-weight: 500;
+  }
+}
+
+.explorer-content .folder-outer > ul {
+  border-left-color: var(--line);
+}
+
+// Search reads like azl.au's ghost button
+.search > .search-button {
+  height: 2.25rem;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--blue-300);
+  }
+}
+
+.search > .search-container > .search-space > * {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.popover > .popover-inner {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+
+// --- Tags: azl.au .service-tag pills --------------------------------------------------
+
+a.internal.tag-link {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--chip-bg);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+// --- Prose -------------------------------------------------------------------------
+
+// Quotes as azl.au's .own-point card, in its Fraunces sub-heading type
+blockquote:not(.callout) {
+  margin: 1.75rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--secondary);
+  border-radius: var(--radius);
+  font-family: var(--headerFont);
+  font-size: 1.1rem;
+  color: var(--dark);
+
+  p {
+    color: inherit;
+    line-height: 1.55;
+  }
+
+  & > p:first-child {
+    margin-top: 0;
+  }
+
+  & > p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout {
+  border-radius: var(--radius);
+}
+
+// Inline code chip — azl.au tag colours
+:not(pre) > code {
+  background: var(--chip-bg);
+  color: var(--secondary);
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+}
+
+// Code blocks as the azl.au terminal card (always dark; see SyntaxHighlighting)
+figure[data-rehype-pretty-code-figure] {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  background: var(--card-dark);
+  border: 1px solid var(--card-dark-border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-dark-shadow);
+
+  & > [data-rehype-pretty-code-title] {
+    width: auto;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+  }
+
+  & > pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    & > code {
+      padding: 0.9rem 0;
+      font-size: 0.8rem;
+      color: #cfe0f2;
+    }
+  }
+
+  .clipboard-button {
+    color: #cfe0f2;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+
+    & > svg {
+      fill: #cfe0f2;
+      filter: none;
+    }
+
+    &:hover {
+      border-color: var(--blue-300);
+    }
+  }
+}
+
+// --- Footer: azl.au's blue-900 footer bar -----------------------------------------------
+
+footer {
+  box-sizing: border-box; // Quartz gives it min-width: 100%
+  opacity: 1;
+  margin: 3rem 0 2.5rem;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  background: var(--card-dark);
+  border: 1px solid var(--card-dark-border);
+  border-radius: var(--radius);
+
+  & p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  & ul {
+    order: -1;
+    margin: 0;
+    gap: 0.5rem 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  & a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    background: none;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
 }

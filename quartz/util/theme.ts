@@ -21,6 +21,8 @@ export type FontSpecification =
       name: string
       weights?: number[]
       includeItalic?: boolean
+      /** Optical-size axis range for variable fonts, e.g. "9..144" for Fraunces */
+      opticalSize?: string
     }
 
 export interface Theme {
@@ -61,6 +63,15 @@ function formatFontSpecification(
   const defaultIncludeItalic = type === "body"
   const weights = spec.weights ?? defaultIncludeWeights
   const italic = spec.includeItalic ?? defaultIncludeItalic
+
+  // Google Fonts wants every axis in each tuple, e.g. "Fraunces:ital,opsz,wght@0,9..144,400;..."
+  const opsz = spec.opticalSize
+  if (opsz) {
+    const tuples = (italic ? ["0,", "1,"] : [""]).flatMap((ital) =>
+      weights.map((w) => `${ital}${opsz},${w}`),
+    )
+    return `${spec.name}:${italic ? "ital," : ""}opsz,wght@${tuples.join(";")}`
+  }
 
   const features: string[] = []
   if (italic) {
