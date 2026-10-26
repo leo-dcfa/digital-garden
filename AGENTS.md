@@ -11,7 +11,7 @@ This repo is synced by an external pipeline that makes automatic "Quartz sync" c
 - Typecheck + style: `npm run check` (= `tsc --noEmit && npx prettier . --check`)
 - Format: `npm run format`
 - Tests: `npm test` (`tsx --test`)
-- Node v22, npm `engine-strict` (pinned in `.node-version`)
+- Node v24, npm `engine-strict` (pinned in `.node-version`)
 
 ## CI / deploy gotchas
 - `deploy.yaml` deploys Pages **on push to `v4`**, sets `TZ: Australia/Sydney`, writes CNAME `garden.azl.au`.
