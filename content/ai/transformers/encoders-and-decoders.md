@@ -6,6 +6,7 @@ tags:
 aliases:
   - ai/attention/encoders-and-decoders
 ---
+
 Basics again.
 
 I think I must have heard it so many times: Claude, ChatGPT, and co are decoder-only models.

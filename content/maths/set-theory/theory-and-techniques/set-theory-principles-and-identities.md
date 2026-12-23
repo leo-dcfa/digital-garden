@@ -44,12 +44,12 @@ $\{0,1\}^n$ represents all the possible permutations ($2^n$) of $n$-strings
 
 ## Set Identities
 
-| | | | |
-|---|---|---|---|
-| $A \cup \emptyset = A$ | $A \cup A = A$ | $A \cup \bar{A} = U$ | $A \cap B = B \cap A$ |
-| $A \cap \emptyset = \emptyset$ | $A \cap A = A$ | $A \cap \bar{A} = \emptyset$ | $A \cup (B \cup C) = (A \cup B) \cup C$ |
-| $A \cup U = U$ | $A \cup (A \cap B) = A$ | $\bar{\bar{A}} = A$ | $A \cap (B \cap C) = (A \cap B) \cap C$ |
-| $A \cap U = A$ | $A \cap (A \cup B) = A$ | $A \cup B = B \cup A$ | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |
+|                                |                         |                              |                                                  |
+| ------------------------------ | ----------------------- | ---------------------------- | ------------------------------------------------ |
+| $A \cup \emptyset = A$         | $A \cup A = A$          | $A \cup \bar{A} = U$         | $A \cap B = B \cap A$                            |
+| $A \cap \emptyset = \emptyset$ | $A \cap A = A$          | $A \cap \bar{A} = \emptyset$ | $A \cup (B \cup C) = (A \cup B) \cup C$          |
+| $A \cup U = U$                 | $A \cup (A \cap B) = A$ | $\bar{\bar{A}} = A$          | $A \cap (B \cap C) = (A \cap B) \cap C$          |
+| $A \cap U = A$                 | $A \cap (A \cup B) = A$ | $A \cup B = B \cup A$        | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |
 
 ## De Morgan's Laws
 

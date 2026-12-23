@@ -10,7 +10,7 @@ tags:
 
 # Trigonometric Functions, Properties and Inverses
 
-The starting point of trigonometry. Angles are often written in degrees, but the *convention* for trig is to work in **radians**, where
+The starting point of trigonometry. Angles are often written in degrees, but the _convention_ for trig is to work in **radians**, where
 
 $$360^\circ = 2\pi \text{ radians}.$$
 
@@ -38,14 +38,14 @@ $$\sin, \cos, \csc, \sec \;\text{have period } 2\pi, \qquad \tan, \cot \;\text{h
 
 With $n \in \mathbb{Z}$:
 
-| Function | Domain | Period | Range |
-| --- | --- | --- | --- |
-| $\sin\theta$ | all $\theta$ | $2\pi$ | $[-1, 1]$ |
-| $\cos\theta$ | all $\theta$ | $2\pi$ | $[-1, 1]$ |
-| $\tan\theta$ | $\theta \neq \tfrac{\pi}{2} + n\pi$ | $\pi$ | $(-\infty, \infty)$ |
-| $\csc\theta$ | $\theta \neq n\pi$ | $2\pi$ | $(-\infty, -1] \cup [1, \infty)$ |
+| Function     | Domain                              | Period | Range                            |
+| ------------ | ----------------------------------- | ------ | -------------------------------- |
+| $\sin\theta$ | all $\theta$                        | $2\pi$ | $[-1, 1]$                        |
+| $\cos\theta$ | all $\theta$                        | $2\pi$ | $[-1, 1]$                        |
+| $\tan\theta$ | $\theta \neq \tfrac{\pi}{2} + n\pi$ | $\pi$  | $(-\infty, \infty)$              |
+| $\csc\theta$ | $\theta \neq n\pi$                  | $2\pi$ | $(-\infty, -1] \cup [1, \infty)$ |
 | $\sec\theta$ | $\theta \neq \tfrac{\pi}{2} + n\pi$ | $2\pi$ | $(-\infty, -1] \cup [1, \infty)$ |
-| $\cot\theta$ | $\theta \neq n\pi$ | $\pi$ | $(-\infty, \infty)$ |
+| $\cot\theta$ | $\theta \neq n\pi$                  | $\pi$  | $(-\infty, \infty)$              |
 
 The gaps in the domains are exactly the angles where a denominator vanishes: $\cos\theta = 0$ kills $\tan$ and $\sec$, while $\sin\theta = 0$ kills $\cot$ and $\csc$.
 
@@ -62,15 +62,15 @@ Phase shifts trade one function for another. For example $y = \sin\!\left(\tfrac
 
 Each trig function is many-to-one, so to invert it we restrict the domain to a single monotone branch. The result is an inverse whose **range** is that chosen branch:
 
-| Inverse | Domain | Range |
-| --- | --- | --- |
-| $\sin^{-1}$ | $[-1, 1]$ | $\left[-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right]$ |
-| $\cos^{-1}$ | $[-1, 1]$ | $[0, \pi]$ |
-| $\tan^{-1}$ | $(-\infty, \infty)$ | $\left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right)$ |
-| $\sec^{-1}$ | $(-\infty, -1] \cup [1, \infty)$ | $[0, \pi],\; \theta \neq \tfrac{\pi}{2}$ |
+| Inverse     | Domain                           | Range                                                           |
+| ----------- | -------------------------------- | --------------------------------------------------------------- |
+| $\sin^{-1}$ | $[-1, 1]$                        | $\left[-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right]$                  |
+| $\cos^{-1}$ | $[-1, 1]$                        | $[0, \pi]$                                                      |
+| $\tan^{-1}$ | $(-\infty, \infty)$              | $\left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right)$                  |
+| $\sec^{-1}$ | $(-\infty, -1] \cup [1, \infty)$ | $[0, \pi],\; \theta \neq \tfrac{\pi}{2}$                        |
 | $\csc^{-1}$ | $(-\infty, -1] \cup [1, \infty)$ | $\left[-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right],\; \theta \neq 0$ |
-| $\cot^{-1}$ | $(-\infty, \infty)$ | $(0, \pi)$ |
+| $\cot^{-1}$ | $(-\infty, \infty)$              | $(0, \pi)$                                                      |
 
-Notice the domains of the inverses are just the *ranges* of the originals, as expected when you swap input and output. The restricted output intervals are the price of making each function one-to-one.
+Notice the domains of the inverses are just the _ranges_ of the originals, as expected when you swap input and output. The restricted output intervals are the price of making each function one-to-one.
 
-*Draft note: connect this to [[special-angles-and-function-values]] for the exact values, and a future note on the [[angle-addition-identities]] used in the symmetry example.*
+_Draft note: connect this to [[special-angles-and-function-values]] for the exact values, and a future note on the [[angle-addition-identities]] used in the symmetry example._

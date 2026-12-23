@@ -10,7 +10,7 @@ tags:
 
 Disclosure: This article was AI generated to help me understand what kernels are.
 
-The word *kernel* shows up everywhere in ML writing and it means at least three different things
+The word _kernel_ shows up everywhere in ML writing and it means at least three different things
 
 ## Math kernel
 
@@ -37,13 +37,13 @@ __global__ void add(float* a, float* b, float* c, int n) {
 }
 ```
 
-That `__global__` function *is* the kernel. Launching it means telling the GPU "run this function with this grid of threads, on this data in HBM." Everything the model does on the GPU — matmuls, layer norms, softmaxes, attention — is ultimately some sequence of kernel launches.
+That `__global__` function _is_ the kernel. Launching it means telling the GPU "run this function with this grid of threads, on this data in HBM." Everything the model does on the GPU — matmuls, layer norms, softmaxes, attention — is ultimately some sequence of kernel launches.
 
 The word comes from the OS sense (the privileged core of an operating system), by way of "the innermost loop that does the real work." It has nothing to do with the math meaning directly, but they collide all the time in practice.
 
 ## Math kernel (the library sense)
 
-A third, narrower use: Intel's **MKL** is the *Math Kernel Library*. "Kernel" here means the tight, hand-tuned numerical routine that implements one primitive — GEMM, FFT, convolution. BLAS and LAPACK are collections of math kernels in this sense. cuBLAS and cuDNN are the GPU versions.
+A third, narrower use: Intel's **MKL** is the _Math Kernel Library_. "Kernel" here means the tight, hand-tuned numerical routine that implements one primitive — GEMM, FFT, convolution. BLAS and LAPACK are collections of math kernels in this sense. cuBLAS and cuDNN are the GPU versions.
 
 So a "math kernel" in a library context is a compute kernel that happens to implement a numerical primitive. It's the compute-kernel meaning, specialised to the "do linear algebra fast" use case.
 
@@ -51,7 +51,7 @@ So a "math kernel" in a library context is a compute kernel that happens to impl
 
 This is where the senses collide, and it's worth separating them:
 
-- **Attention as a math kernel.** Softmax attention is a kernel-weighted average: the similarity between query and key is $\exp(q \cdot k / \sqrt{d})$. Papers on *linear attention* and *kernelised attention* replace that with a factorisable kernel $\phi(q)^\top \phi(k)$ so the cost drops from $O(N^2)$ to $O(N)$.
+- **Attention as a math kernel.** Softmax attention is a kernel-weighted average: the similarity between query and key is $\exp(q \cdot k / \sqrt{d})$. Papers on _linear attention_ and _kernelised attention_ replace that with a factorisable kernel $\phi(q)^\top \phi(k)$ so the cost drops from $O(N^2)$ to $O(N)$.
 - **Attention as a compute kernel.** "The attention kernel" is the chunk of CUDA / Triton that actually computes $\mathrm{softmax}(QK^\top / \sqrt{d})\,V$ on the device. FlashAttention, PagedAttention, sliding-window attention — these are all GPU kernels that implement the same math with different memory tradeoffs.
 
 Both meanings live in the same sentences. "We use a linear-attention kernel" could mean either "we replaced softmax with a different similarity function" or "we wrote a fast GPU routine for linear attention." Usually both, because the math choice and the compute implementation are picked together.
@@ -62,4 +62,4 @@ I wrote more about the GPU side in [Attention Kernels](/garden/2026/attention-ke
 
 All three senses share a vague family resemblance: a **kernel** is the small, core thing that does the work — a similarity function, a GPU routine, a numerical primitive. The word survived because it kept being the right metaphor for "innermost important bit." That's why it ended up overloaded.
 
-Useful habit: when you read "kernel" in an ML paper, ask *which* kernel. Math, compute, or both.
+Useful habit: when you read "kernel" in an ML paper, ask _which_ kernel. Math, compute, or both.

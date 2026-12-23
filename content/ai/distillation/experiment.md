@@ -50,22 +50,21 @@ The direct LLM analog of Hinton's classical method. At every position in a seque
 
 **Pros.** The student receives a much denser training signal — instead of "the right token is X," it learns "given this context, here's the full shape of plausible continuations." Typically yields a noticeably stronger student than sequence-level for the same data budget.
 
-**Cons.** Requires white-box access to the teacher *and* matching tokenizers. You can't do logit distillation from GPT-4 to Llama, for example — different vocabularies, so the distributions live in non-comparable spaces. Memory cost is also higher because you're keeping the teacher loaded and running forward passes through it on every batch.
+**Cons.** Requires white-box access to the teacher _and_ matching tokenizers. You can't do logit distillation from GPT-4 to Llama, for example — different vocabularies, so the distributions live in non-comparable spaces. Memory cost is also higher because you're keeping the teacher loaded and running forward passes through it on every batch.
 
 ### Forward vs. reverse KL
 
 `token_level.py` accepts a `--kl` flag with two options:
 
-- **`--kl forward`** (default): minimizes `KL(teacher || student)`. This is *mode-covering* — the student is penalized for putting low probability where the teacher puts high probability. It tries to cover all of the teacher's behaviors, including unlikely ones. Can lead to a hedging, hallucination-prone student because it spreads its probability mass.
+- **`--kl forward`** (default): minimizes `KL(teacher || student)`. This is _mode-covering_ — the student is penalized for putting low probability where the teacher puts high probability. It tries to cover all of the teacher's behaviors, including unlikely ones. Can lead to a hedging, hallucination-prone student because it spreads its probability mass.
 
-- **`--kl reverse`**: minimizes `KL(student || teacher)`. This is *mode-seeking* — the student is penalized only when *it* puts mass where the teacher doesn't. Result: the student concentrates on a high-probability subset of the teacher's behavior. The MiniLLM paper (Gu et al. 2024) showed this produces more focused, less hallucinatory students.
-
+- **`--kl reverse`**: minimizes `KL(student || teacher)`. This is _mode-seeking_ — the student is penalized only when _it_ puts mass where the teacher doesn't. Result: the student concentrates on a high-probability subset of the teacher's behavior. The MiniLLM paper (Gu et al. 2024) showed this produces more focused, less hallucinatory students.
 
 ## Method 3: On-policy distillation
 
-Sequence-level and token-level both train the student on prefixes the *teacher* generated. At inference time the student generates its own (messier) prefixes — and has never been trained to recover from its own mistakes. This is exposure bias, the classic train/test distribution mismatch.
+Sequence-level and token-level both train the student on prefixes the _teacher_ generated. At inference time the student generates its own (messier) prefixes — and has never been trained to recover from its own mistakes. This is exposure bias, the classic train/test distribution mismatch.
 
-On-policy distillation flips the data source: the student generates a continuation from a prompt, the teacher scores its full next-token distribution at every position of that continuation, and the student is trained to match the teacher *given the student's own prefixes*. Think of it as a coach correcting the student's mistakes in real time, rather than demonstrating perfect technique from the sidelines.
+On-policy distillation flips the data source: the student generates a continuation from a prompt, the teacher scores its full next-token distribution at every position of that continuation, and the student is trained to match the teacher _given the student's own prefixes_. Think of it as a coach correcting the student's mistakes in real time, rather than demonstrating perfect technique from the sidelines.
 
 We follow GKD (Generalized Knowledge Distillation, Agarwal et al. 2024): mix on-policy steps with off-policy steps (using the teacher's pre-generated text) for stability. Pure on-policy is unstable early because the student's generations are gibberish — there's nothing useful for the teacher to score. Loss is reverse KL with T=1, following MiniLLM/GKD.
 
@@ -80,7 +79,7 @@ Token-level distillation breaks the moment teacher and student have different vo
 ULD (Universal Logit Distillation, Boizard et al. 2024) sidesteps the vocab mismatch with two tricks:
 
 1. **Positional alignment via character offsets.** Both tokenizers expose the character span each token covers in the source text. For every student response token, we pick the teacher token whose ending character is closest. Same text, different segmentation, aligned by where the boundaries land.
-2. **Sorted top-K matching.** At each aligned position, take the top-K probabilities from teacher and student, *sort* them, and compute KL between the two K-length vectors. Token identity is thrown away; only the shape of the distribution is matched. That shape lives in a vocab-independent K-dimensional space, so the comparison is well-defined.
+2. **Sorted top-K matching.** At each aligned position, take the top-K probabilities from teacher and student, _sort_ them, and compute KL between the two K-length vectors. Token identity is thrown away; only the shape of the distribution is matched. That shape lives in a vocab-independent K-dimensional space, so the comparison is well-defined.
 
 This repo distills `Llama-3.2-1B-Instruct` (teacher) → `Qwen2.5-0.5B` (student) — two completely different tokenizers.
 

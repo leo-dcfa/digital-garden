@@ -15,21 +15,21 @@ is in exactly one of two modes — figure out which before writing anything:
 
 ## The two hard rules
 
-These exist because of how this specific garden works, so understanding the *why* keeps
+These exist because of how this specific garden works, so understanding the _why_ keeps
 you from breaking them by accident:
 
 1. **Never commit and never push.** This repo auto-syncs through scheduled "Quartz sync"
    commits — the user's pipeline owns git history. If you commit, you race that pipeline
    and create noise in their timeline. So just write files and leave the working tree;
    the sync picks them up. (The lone exception: the user explicitly tells you to commit
-   *this time* — then do exactly what they asked and nothing more.)
+   _this time_ — then do exactly what they asked and nothing more.)
 
 2. **Never invent body content.** A draft is the user's raw material, not your essay. If
    you add explanations, framing, examples, "here's why this matters" prose, or
    speculative wikilinks that aren't grounded in a source, you hand them work they now
    have to hunt through and delete — the opposite of helpful. So:
-   - In **image mode**, the body is *only* what the image shows, transcribed faithfully.
-   - In **empty mode**, the body is *empty* — frontmatter and the H1, full stop.
+   - In **image mode**, the body is _only_ what the image shows, transcribed faithfully.
+   - In **empty mode**, the body is _empty_ — frontmatter and the H1, full stop.
 
    If you genuinely believe extra content would help, that's a conversation, not a
    decision you make unilaterally — stop and ask the user first.
@@ -37,10 +37,12 @@ you from breaking them by accident:
 ## Procedure
 
 ### 1. Pick the mode
+
 Image supplied → image mode. Nothing supplied → empty mode. If it's ambiguous whether
 the user wants a transcription or a blank stub, ask — the two produce very different files.
 
 ### 2. Place the note
+
 Inspect the tree before choosing a home; the topic map drifts as the garden grows, so
 don't trust memory:
 
@@ -58,6 +60,7 @@ ls content/<topic>/theory-and-techniques/    # the local cluster
 - Filename is kebab-case (`some-note-title.md`).
 
 ### 3. Place the image asset (image mode only)
+
 The image lives in the topic's `assets/` folder. Quartz resolves embeds by **bare
 filename**, so always embed as `![](name.png)` — never a relative path like
 `../assets/name.png`, regardless of how deep the note is. If the image is already under
@@ -65,7 +68,8 @@ filename**, so always embed as `![](name.png)` — never a relative path like
 Downloads), move it into the right `assets/` folder first.
 
 ### 4. Read the image faithfully (image mode only)
-Transcribe what is actually on the page — reconstruct the *meaning* (clean up the math,
+
+Transcribe what is actually on the page — reconstruct the _meaning_ (clean up the math,
 order the ideas as the author laid them out) but add nothing that isn't there:
 
 - Render math as KaTeX: `$...$` inline, `$$...$$` display.
@@ -79,6 +83,7 @@ order the ideas as the author laid them out) but add nothing that isn't there:
   if it's genuinely ambiguous, flag it instead of inventing.
 
 ### 5. Write the note
+
 Create `content/<topic>/<...>/<slug>.md`. Copy a sibling note's frontmatter and adapt it
 so the new file feels native:
 
@@ -99,6 +104,7 @@ tags:
 - `tags` — the topic folder plus 1–2 specific subtopics; check what sibling notes tag.
 
 Body, **image mode**:
+
 ```markdown
 # [Same as title]
 
@@ -108,12 +114,15 @@ Body, **image mode**:
 ```
 
 Body, **empty mode**:
+
 ```markdown
 # [Same as title]
 ```
+
 (Frontmatter + H1 only. No lede, no sections, no placeholder prose.)
 
 ### 6. Close the loop
+
 Tell the user the exact path you created and which mode you used. Do **not** commit or
 push — the Quartz sync handles that.
 

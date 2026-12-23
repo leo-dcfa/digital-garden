@@ -7,6 +7,7 @@ tags:
   - amphetamines
   - neuroscience
 ---
+
 I've wondendered before, why is methamphetamine an illegal drug in most countries while dextroamphetamine is legal (although with strict controls) for treating conditions like ADHD?
 
 If I look at a picture of these molecules, they are basically identical except for the extra n-methyl (NH₃) group found in methamphetamine:
@@ -50,11 +51,10 @@ The N-methyl substitution that distinguishes methamphetamine from dexamphetamine
 
 In a within-subject human study comparing intranasal d-methamphetamine and d-amphetamine, Kirkpatrick et al. (2012) found the two drugs produced similar dose-related profiles of subjective and physiological effects, with methamphetamine generating modestly greater effects on selected mood and cardiovascular measures and equivalent self-administration — consistent with comparable abuse potential when route is held constant. Clinical practice has long observed a roughly 1:1.5 to 1:2 oral-dose ratio between methamphetamine and dexamphetamine for ADHD treatment, reflected in the maximum approved daily doses of Desoxyn and Dexedrine in their respective FDA prescribing information.
 
-
 ### References
 
 - Bunzow JR, Sonders MS, Arttamangkul S, Harrison LM, Zhang G, Quigley DI, Darland T, Suchland KL, Pasumamula S, Kennedy JL, Olson SB, Magenis RE, Amara SG and Grandy DK (2001) 'Amphetamine, 3,4-methylenedioxymethamphetamine, lysergic acid diethylamide, and metabolites of the catecholamine neurotransmitters are agonists of a rat trace amine receptor', Molecular Pharmacology, 60(6):1181–1188, doi:10.1124/mol.60.6.1181
-Cruickshank CC and Dyer KR (2009) 'A review of the clinical pharmacology of methamphetamine', Addiction, 104(7):1085–1099, doi:10.1111/j.1360-0443.2009.02564.x
+  Cruickshank CC and Dyer KR (2009) 'A review of the clinical pharmacology of methamphetamine', Addiction, 104(7):1085–1099, doi:10.1111/j.1360-0443.2009.02564.x
 - Kirkpatrick MG, Gunderson EW, Johanson CE, Levin FR, Foltin RW and Hart CL (2012) 'Comparison of intranasal methamphetamine and d-amphetamine self-administration by humans', Addiction, 107(4):783–791, doi:10.1111/j.1360-0443.2011.03706.x
 - Lin LY, Di Stefano EW, Schmitz DA, Hsu L, Ellis SW, Lennard MS, Tucker GT and Cho AK (1997) 'Oxidation of methamphetamine and methylenedioxymethamphetamine by CYP2D6', Drug Metabolism and Disposition, 25(9):1059–1064
 - Miller GM (2011) 'The emerging role of trace amine-associated receptor 1 in the functional regulation of monoamine transporters and dopaminergic activity', Journal of Neurochemistry, 116(2):164–176, doi:10.1111/j.1471-4159.2010.07109.x

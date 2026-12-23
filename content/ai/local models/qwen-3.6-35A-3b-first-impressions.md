@@ -20,10 +20,10 @@ Setup:
   "display_name": "Qwen 3.6 35B-A3B",
   "max_tokens": 65536,
   "supports_tool_calls": true,
-  "supports_images": true,
+  "supports_images": true
 }
 ```
 
-It's a pretty fast model and it makes me re-think how much Claude Code blinded me from the local models. I've been using Claude Code since it got released and believed local models were terrible, because that's what most people say. 
+It's a pretty fast model and it makes me re-think how much Claude Code blinded me from the local models. I've been using Claude Code since it got released and believed local models were terrible, because that's what most people say.
 
 I was pretty wrong to be honest. Great lesson at not making someone else's words my own.

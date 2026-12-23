@@ -27,4 +27,4 @@ VRAM on a GPU limits the size of the model you can use on it; it holds the model
 
 ## Reference
 
-- Philip Kiely. [*Inference Engineering*](https://www.baseten.co/inference-engineering/), Baseten (April 2026).
+- Philip Kiely. [_Inference Engineering_](https://www.baseten.co/inference-engineering/), Baseten (April 2026).

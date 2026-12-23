@@ -12,6 +12,7 @@ tags:
 ![](complex-numbers-forms-properties.png)
 
 Basics:
+
 - real part + imaginary part
 - fundamental to quantum computing
 

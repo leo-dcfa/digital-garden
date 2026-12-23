@@ -43,9 +43,11 @@ $$c_n = \frac{1}{2L} \int_{-L}^{L} f(x) e^{-i\frac{n\pi x}{L}} \, dx$$
 ## Applications
 
 Fourier series are fundamental in many fields:
+
 - **Signal Processing**: Decomposing signals into frequency components.
 - **Physics**: Solving differential equations (e.g., the heat equation).
 - **Acoustics**: Analyzing the timbre and harmonics of musical sounds.
 
 ---
-*Draft note: Expand on Parseval's Theorem and the distinction between Fourier Series (periodic) and Fourier Transform (non-periodic).*
+
+_Draft note: Expand on Parseval's Theorem and the distinction between Fourier Series (periodic) and Fourier Transform (non-periodic)._

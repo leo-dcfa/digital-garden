@@ -24,12 +24,13 @@ Since many fundamental functions (like $e^x$, $\sin(x)$, and $\cos(x)$) are well
 
 ## Common Maclaurin Series
 
-| Function | Series Expansion |
-| :--- | :--- |
-| $e^x$ | $1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$ |
-| $\sin(x)$ | $x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots$ |
-| $\cos(x)$ | $1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots$ |
-| $\frac{1}{1-x}$ | $1 + x + x^2 + x^3 + \dots$ (for $|x| < 1$) |
+| Function        | Series Expansion                                       |
+| :-------------- | :----------------------------------------------------- |
+| $e^x$           | $1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$      |
+| $\sin(x)$       | $x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots$          |
+| $\cos(x)$       | $1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots$          |
+| $\frac{1}{1-x}$ | $1 + x + x^2 + x^3 + \dots$ (for $\lvert x\rvert < 1$) |
 
 ---
-*Draft note: Connect this to the Taylor Series post for a complete overview.*
+
+_Draft note: Connect this to the Taylor Series post for a complete overview._

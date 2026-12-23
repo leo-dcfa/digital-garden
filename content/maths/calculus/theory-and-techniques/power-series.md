@@ -15,12 +15,13 @@ A **power series** is a type of infinite series that can be thought of as a poly
 $$\sum_{n=0}^{\infty} c_n (x - a)^n = c_0 + c_1(x-a) + c_2(x-a)^2 + \dots$$
 
 Where:
+
 - $c_n$ are the coefficients.
 - $a$ is the center of the series.
 
 ## Radius and Interval of Convergence
 
-Unlike a finite polynomial, a power series may only converge for certain values of $x$. 
+Unlike a finite polynomial, a power series may only converge for certain values of $x$.
 
 1. **Radius of Convergence ($R$)**: There exists a number $R \geq 0$ such that the series converges if $|x - a| < R$ and diverges if $|x - a| > R$.
 2. **Interval of Convergence**: The set of all $x$ for which the series converges. This interval is always centered at $a$ and has a width of $2R$. Note that convergence at the endpoints ($x = a-R$ and $x = a+R$) must be checked separately.
@@ -38,4 +39,5 @@ The series converges when $L < 1$.
 Every Taylor series is a power series. However, not every power series is a Taylor series for a specific function (though most "useful" ones are).
 
 ---
-*Draft note: Add section on term-by-term differentiation and integration.*
+
+_Draft note: Add section on term-by-term differentiation and integration._

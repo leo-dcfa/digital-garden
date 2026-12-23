@@ -9,7 +9,7 @@ This digital garden is mostly written in my own words. I admit I use LLMs when I
 
 > Create an empty draft article for me. I am going to write about my experience using local models
 
-It wrote a 500 word draft with placeholders for me to add my notes. I won't bother writing it all here, I'll give you a few snippets. 
+It wrote a 500 word draft with placeholders for me to add my notes. I won't bother writing it all here, I'll give you a few snippets.
 
 # What this article is not about
 

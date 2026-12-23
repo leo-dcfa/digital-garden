@@ -23,10 +23,10 @@ This is going to be my primary research machine for training.
 1. Plug USB stick into MacBook (don't forget you need an adapter) - side thought: are there USB-C sticks?
 2. Install Balena Etcher
 3. Open Balena Etcher
-3. Click "Flash from file" → select the Ubuntu 24.04 ISO you downloaded
-4. Click "Select target" → choose the USB stick
-5. Click "Flash!"
-6. Eject USB
+4. Click "Flash from file" → select the Ubuntu 24.04 ISO you downloaded
+5. Click "Select target" → choose the USB stick
+6. Click "Flash!"
+7. Eject USB
 
 # Boot new machine
 
@@ -60,13 +60,15 @@ This is going to be my primary research machine for training.
 3. Keyboard layout: select your layout (English (US) or English (UK))
 4. Network: connect to your network if prompted (ethernet should auto-connect)
 5. Updates and software:
-  - Select "Normal installation"
-  - Check "Download updates while installing Ubuntu"
-  - Check "Install third-party software for graphics and Wi-Fi hardware"
+
+- Select "Normal installation"
+- Check "Download updates while installing Ubuntu"
+- Check "Install third-party software for graphics and Wi-Fi hardware"
 
 ## Disk Partioning
 
 For this is going to be a dedicated research machine; as tempting as it is to turn this to leave space for a gaming PC, I am going to skip that option (the Switch 2 keeps me busy enough).
+
 1. Select "Erase disk and install Ubuntu"
 2. Click "Install Now"
 3. Confirm changes when prompted
@@ -86,6 +88,7 @@ sudo apt upgrade -y
 ```
 
 2. Install essential tools
+
 ```bash
 sudo apt install -y \
   curl wget git \
@@ -139,7 +142,6 @@ I didn't.
 Macbooks simply work. You can transfer your data from a previous device to your macbook and everything _just works_. I spent another couple of hours figuring out why Ubuntu couldn't see my NVIDIA GPU. Eventually I figured out Secure Boot was on and I had to disable it.
 
 Feeling like an imposter right now.
-
 
 # Back to business - set up remote server
 

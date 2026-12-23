@@ -63,4 +63,3 @@ __global__ void attention_naive(const float* Q, const float* K,
 ```
 
 The slow part is exactly what FlashAttention fixes: this materialises the full $N \times N$ score row in shared memory and round-trips $K$ and $V$ through HBM for every query.
-

@@ -48,11 +48,11 @@ $$\mathcal{L} = -\frac{1}{n} \sum_{i=0}^{n-1} \log(P(t_{i+1} \mid t_0, \dots, t_
 
 ## Notation Reference
 
-| symbol | meaning |
-| --- | --- |
-| $x$ | token embedding / a $d_{model}$-dim vector |
-| $W$ | weight matrix |
-| $r$ | residual stream |
-| $W_Q, W_K, W_V, W_O$ | query, key, value, output matrices |
-| $d_{model}$ | residual stream dimension |
-| $H$ | number of attention heads |
+| symbol               | meaning                                    |
+| -------------------- | ------------------------------------------ |
+| $x$                  | token embedding / a $d_{model}$-dim vector |
+| $W$                  | weight matrix                              |
+| $r$                  | residual stream                            |
+| $W_Q, W_K, W_V, W_O$ | query, key, value, output matrices         |
+| $d_{model}$          | residual stream dimension                  |
+| $H$                  | number of attention heads                  |

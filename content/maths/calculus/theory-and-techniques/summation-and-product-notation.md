@@ -24,7 +24,7 @@ $$\sum_{n=a}^{b} f(n) = f(a) + f(a+1) + \dots + f(b)$$
 - $a$ is the **lower limit** (where the index starts) and $b$ the **upper limit**.
 - $f(n)$ is the **summand** — the rule applied to each index.
 
-When $b = \infty$ the sum is *infinite*, and whether it equals a finite value is exactly the question of [[series-convergence|convergence]].
+When $b = \infty$ the sum is _infinite_, and whether it equals a finite value is exactly the question of [[series-convergence|convergence]].
 
 ### Reading a sum as a function
 
@@ -67,4 +67,5 @@ Every series note in this garden is written in this notation:
 - [[taylor-series|Taylor]] and [[maclaurin-series|Maclaurin]] Series — power series with factorial (a $\prod$) coefficients.
 
 ---
-*Foundational note — the anchor the rest of the series cluster links back to.*
+
+_Foundational note — the anchor the rest of the series cluster links back to._

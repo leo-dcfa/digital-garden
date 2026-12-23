@@ -1,12 +1,12 @@
 ---
-title: "Notes on \"The Sparse Frontier: Sparse attention trade-offs in transformer LLMs\""
+title: 'Notes on "The Sparse Frontier: Sparse attention trade-offs in transformer LLMs"'
 date: 2026-12-20 07:47:23 +1000
 tags:
   - sparse-attention
 ---
 
 - The self-attention mechanism was the key to unlocking the ability to handle long-context processing. Tokens can share context in a long sequence with all other tokens.
-- During prefill, things scale quadratically. 
+- During prefill, things scale quadratically.
 - In decodibg, KV cache grows linearly.
 - The authors distill them into four axes: units of sparsification, importance estimation, budget allocation across all layers and KV cache management.
 - RQ1: Is sparse attention affective? For long sequences, only high-sparsity configurations lie on the parto frontier.

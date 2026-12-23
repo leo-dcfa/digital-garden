@@ -18,9 +18,9 @@ Disclosure: The terms below were AI generated.
 
 **Hidden state**: the unobserved variable you're trying to infer. In perception, the cause of a sensation. In an LLM, whatever latent structure the network has about the text so far.
 
-**Prior**: $p(s)$. What you believe about the hidden state *before* seeing any data.
+**Prior**: $p(s)$. What you believe about the hidden state _before_ seeing any data.
 
-**Posterior**: $p(s \mid o)$. Your updated belief about the hidden state *after* seeing the data. The output of inference.
+**Posterior**: $p(s \mid o)$. Your updated belief about the hidden state _after_ seeing the data. The output of inference.
 
 **Evidence (marginal likelihood)**: $p(o) = \int p(o \mid s)\, p(s)\, ds$. The total probability of the observation, integrated over all possible hidden states. Usually intractable to compute directly — this is the quantity variational inference works around.
 
@@ -32,7 +32,7 @@ Disclosure: The terms below were AI generated.
 
 ## Variational inference
 
-**Variational inference**: a strategy for *approximate* Bayesian inference that turns an intractable integration problem into an optimisation problem. Rather than compute the true posterior, pick a tractable family of distributions and search within it for the $q(s)$ closest to the true posterior.
+**Variational inference**: a strategy for _approximate_ Bayesian inference that turns an intractable integration problem into an optimisation problem. Rather than compute the true posterior, pick a tractable family of distributions and search within it for the $q(s)$ closest to the true posterior.
 
 Personal note: for most of my life, all integration problems were intractable. Not the case anymore — thanks, Miguel Santiago.
 
@@ -48,7 +48,7 @@ Personal note: for most of my life, all integration problems were intractable. N
 
 ## Free Energy Principle & active inference
 
-**Free Energy Principle (FEP)**: Friston's claim that any self-organising system maintaining a boundary with its environment behaves *as if* it minimises variational free energy. A unifying framework for perception, action, and biological self-maintenance.
+**Free Energy Principle (FEP)**: Friston's claim that any self-organising system maintaining a boundary with its environment behaves _as if_ it minimises variational free energy. A unifying framework for perception, action, and biological self-maintenance.
 
 **Surprise (surprisal)**: $-\log p(o)$. How unexpected an observation is under your model. Variational free energy is an upper bound on surprise, so minimising $F$ implicitly minimises surprise.
 
@@ -58,10 +58,10 @@ Personal note: for most of my life, all integration problems were intractable. N
 
 **Active inference**: the action-oriented extension of FEP. Treats behaviour as the selection of actions (or action sequences) that are expected to minimise free energy going forward.
 
-**Expected free energy**: the free energy an agent *expects* to incur if it follows a given policy. It decomposes into two interpretable terms:
+**Expected free energy**: the free energy an agent _expects_ to incur if it follows a given policy. It decomposes into two interpretable terms:
 
-- **Pragmatic value**: how well the policy is expected to fulfil the agent's prior preferences. Roughly analogous to *reward* in reinforcement learning.
-- **Epistemic value**: how much the policy is expected to reduce uncertainty about hidden states. Roughly analogous to *information gain* or *curiosity*. Exploration falls out of this term naturally rather than being bolted on.
+- **Pragmatic value**: how well the policy is expected to fulfil the agent's prior preferences. Roughly analogous to _reward_ in reinforcement learning.
+- **Epistemic value**: how much the policy is expected to reduce uncertainty about hidden states. Roughly analogous to _information gain_ or _curiosity_. Exploration falls out of this term naturally rather than being bolted on.
 
 ---
 
@@ -69,12 +69,12 @@ Personal note: for most of my life, all integration problems were intractable. N
 
 - A **Variational Autoencoder** is variational inference implemented with neural networks: an encoder parameterises $q(s \mid o)$, a decoder defines $p(o \mid s)$, and training maximises the ELBO.
 - Minimising free energy = maximising the ELBO = doing approximate Bayesian inference. The mystique of FEP mostly dissolves once this identity is clear.
-- Active inference ≈ reinforcement learning with an information-gain bonus built *into* the objective rather than bolted on top.
+- Active inference ≈ reinforcement learning with an information-gain bonus built _into_ the objective rather than bolted on top.
 
 ---
 
 ## Suggested reading
 
-- Bogacz, R. (2017). *A tutorial on the free-energy framework for modelling perception and learning.* Derives everything from first principles with worked examples.
-- Parr, Pezzulo & Friston (2022). *Active Inference: The Free Energy Principle in Mind, Brain, and Behavior.* The most accessible book-length treatment.
-- Kingma & Welling (2014). *Auto-Encoding Variational Bayes.* The original VAE paper — good for grounding the abstract machinery in a working ML system.
+- Bogacz, R. (2017). _A tutorial on the free-energy framework for modelling perception and learning._ Derives everything from first principles with worked examples.
+- Parr, Pezzulo & Friston (2022). _Active Inference: The Free Energy Principle in Mind, Brain, and Behavior._ The most accessible book-length treatment.
+- Kingma & Welling (2014). _Auto-Encoding Variational Bayes._ The original VAE paper — good for grounding the abstract machinery in a working ML system.

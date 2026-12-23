@@ -14,7 +14,7 @@ You might have come across the term _abliterated model_ to define an LLM whose g
 
 ## Ablation
 
- To set the scene, let's start with [dictionary definition of ablation](https://www.dictionary.com/browse/ablation):
+To set the scene, let's start with [dictionary definition of ablation](https://www.dictionary.com/browse/ablation):
 
 > 1. the removal, especially of organs, abnormal growths, or harmful substances, from the body by mechanical means, as by surgery.
 > 2. the reduction in volume of glacial ice, snow, or névé by the combined processes of melting, evaporation, and calving.
@@ -39,4 +39,3 @@ Side note: in medicine, ablation is used either through heat or extreme cold. In
 I am not a native English speaker and one of the things I admire the most about it is that you can easily come up with words. You can turn nouns into verbs and it's not uncommon to hear "Let me ChatGPT this" or
 
 _Abliterate_ is the [portmanteau](https://www.dictionary.com/browse/portmanteau) of ablate and obliterate. When you read a model has been aliterated, it means a person (or company or government or insert-your-favourite-entity-here) removed it's refusal behaviour. Researchers have spent years trying to make models safe by implementing all sorts of guardrails; abliteration takes all of that away. Without getting too deep into the downsides of these tools, in the end of the day, what is considered 'safe' depends heavily on the ideology of the entity behind the model, be the Anthropic or the CCP.
-
