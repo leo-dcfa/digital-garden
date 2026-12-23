@@ -6,6 +6,8 @@ tags:
   - transformers
   - attention
   - machine learning
+aliases:
+  - ai/attention/transformer-basics
 ---
 
 # Transformer Basics

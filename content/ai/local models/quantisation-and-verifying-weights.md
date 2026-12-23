@@ -17,7 +17,7 @@ That raises a question I couldn't answer: how do I know the file is really the m
 
 ## What a model actually is
 
-A model is mostly a giant list of numbers. Each number is a **weight** (or **parameter**). When the model processes text, it multiplies and adds its way through them. Training is nudging them until the outputs are useful. The structure they live in is in [[transformer-basics|Transformer Basics]].
+A model is mostly a giant list of numbers. Each number is a **weight** (or **parameter**). When the model processes text, it multiplies and adds its way through them. Training is nudging them until the outputs are useful. The structure they live in is in [[ai/transformers/transformer-basics|Transformer Basics]].
 
 The weights are grouped into **tensors**: named grids of numbers, such as "layer 12's attention weights". Tensors are saved as files, and those files are what you download.
 

@@ -1,6 +1,8 @@
 ---
 title: Entropy in attention
 date: 2026-12-22 05:50:04 +1000
+aliases:
+  - ai/entropy-in-attention
 ---
 
 Re. attention weights: how entropy evenly spreads across tokens. High entropy: weight spread over many tokens. Low entropy: weight on a few tokens. 

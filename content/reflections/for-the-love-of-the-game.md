@@ -1,6 +1,8 @@
 ---
 title: For the love of the game
 date: 2026-12-21 08:31:23 +1000
+aliases:
+  - notes/for-the-love-of-the-game
 ---
 
 "Why should I do a PhD?"
