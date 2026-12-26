@@ -1,6 +1,6 @@
 ---
 title: 'Notes on "The Sparse Frontier: Sparse attention trade-offs in transformer LLMs"'
-date: 2026-12-20 07:47:23 +1000
+date: 2026-12-26 10:11:36 +1000
 tags:
   - sparse-attention
 ---
